@@ -33,48 +33,35 @@ PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/configs/dax/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
     $(DOLBY_PATH)/configs/media/media_codecs_dolby_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_audio.xml
 
+# Codec2
+PRODUCT_PACKAGES += \
+    vendor.dolby.media.c2@1.0-service
+
 # Dolby
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.dolby.dax.version=DAX3_3.7.0.8_r1 \
-    ro.audio.spatializer_enabled=true \
-    ro.vendor.audio.dolby.dax.support=true \
-    ro.vendor.audio.dolby.surround.enable=true \
-    ro.audio.spatializer_transaural_enabled_default=false \
-    vendor.audio.dolby.ds2.enabled=false \
-    vendor.audio.dolby.ds2.hardbypass=false
+    ro.vendor.dolby.dax.version=DAX3_3.7.0.8_r1
 
 # DolbyManager
 PRODUCT_PACKAGES += \
-    LunarisDolby
+    LunarisDolby \
+    LunarisDolbyOverlay
 
-# Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-    $(DOLBY_PATH)/overlay
-
-# Proprietary-files
 PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc
+    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
 
 PRODUCT_PACKAGES += \
-    vendor.dolby.hardware.dms@2.0-impl \
+    libdapparamstorage \
+    libdlbpreg \
+    libdlbvol \
+    libswdap \
+    libswgamedap \
+    libswvqe \
     vendor.dolby.hardware.dms@2.0 \
-    vendor.dolby.hardware.dms@2.0-service \
-    vendor.dolby.media.c2@1.0-service \
     libcodec2_soft_ac4dec \
     libcodec2_soft_ddpdec \
     libcodec2_soft_dolby \
     libcodec2_store_dolby \
-    libdapparamstorage \
     libdeccfg \
     libdlbdsservice \
-    libdlbpreg \
-    libspatializerparamstorage \
-    libdlbvol \
-    libswdap \
-    libswgamedap \
-    libswspatializer \
-    libswvqe 
-
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
-     $(DOLBY_PATH)/vintf/device_framework_matrix.xml
+    vendor.dolby.hardware.dms@2.0-impl \
+    vendor.dolby.hardware.dms@2.0-service
